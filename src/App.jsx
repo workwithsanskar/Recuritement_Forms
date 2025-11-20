@@ -9,6 +9,9 @@ import {
 } from "react-router-dom";
 import RecruitmentForm from "./components/RecruitmentForm";
 import ApplicantsList from "./components/ApplicantsList";
+import CurrentMembers from "./components/CurrentMembers";
+import VerificationDashboard from "./components/VerificationDashboard";
+import SuggestionBox from "./components/SuggestionBox";
 import { Toaster } from "react-hot-toast";
 
 function Navigation() {
@@ -42,6 +45,39 @@ function Navigation() {
             <i className="fas fa-database mr-1"></i>
             View Applicants
           </Link>
+          <Link
+            to="/members"
+            className={`hover:text-blue-300 transition-colors duration-200 font-mono text-sm ${
+              location.pathname === "/members"
+                ? "text-blue-400 font-semibold"
+                : ""
+            }`}
+          >
+            <i className="fas fa-users mr-1"></i>
+            Team Members
+          </Link>
+          <Link
+            to="/verify"
+            className={`hover:text-blue-300 transition-colors duration-200 font-mono text-sm ${
+              location.pathname === "/verify"
+                ? "text-blue-400 font-semibold"
+                : ""
+            }`}
+          >
+            <i className="fas fa-user-check mr-1"></i>
+            Verify
+          </Link>
+          <Link
+            to="/suggestions"
+            className={`hover:text-blue-300 transition-colors duration-200 font-mono text-sm ${
+              location.pathname === "/suggestions"
+                ? "text-blue-400 font-semibold"
+                : ""
+            }`}
+          >
+            <i className="fas fa-lightbulb mr-1"></i>
+            Suggestions
+          </Link>
         </div>
       </div>
     </nav>
@@ -57,6 +93,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<RecruitmentForm />} />
           <Route path="/applicants" element={<ApplicantsList />} />
+          <Route path="/members" element={<CurrentMembers />} />
+          <Route path="/verify" element={<VerificationDashboard />} />
+          <Route path="/suggestions" element={<SuggestionBox />} />
         </Routes>
 
         <Toaster

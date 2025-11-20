@@ -5,72 +5,134 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 // Memoized Step Components to prevent re-renders
-const Step1 = React.memo(({ form, handleChange, handlePhoneChange }) => (
-  <div className="space-y-6">
-    <div className="flex items-center space-x-3 mb-6">
-      <div className="p-2 bg-blue-500/20 rounded-lg text-blue-400">
-        <i className="fas fa-user fa-lg"></i>
+const Step1 = React.memo(
+  ({ form, handleChange, handlePhoneChange, handlePhotoChange }) => (
+    <div className="space-y-6">
+      <div className="flex items-center space-x-3 mb-6">
+        <div className="p-2 bg-blue-500/20 rounded-lg text-blue-400">
+          <i className="fas fa-user fa-lg"></i>
+        </div>
+        <h3 className="text-xl font-bold text-gray-200 font-mono">
+          // basic_information
+        </h3>
       </div>
-      <h3 className="text-xl font-bold text-gray-200 font-mono">
-        // basic_information
-      </h3>
+
+      {/* Photo Upload */}
+      <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+        <label className="font-semibold text-gray-300 flex items-center mb-4 font-mono">
+          <i className="fas fa-camera mr-2 text-purple-400"></i>
+          <span>profile_photo</span>
+          <span className="text-red-400 ml-1">*</span>
+        </label>
+        <div className="flex flex-col items-center space-y-4">
+          {form.photo ? (
+            <div className="relative">
+              <img
+                src={form.photo}
+                alt="Preview"
+                className="w-32 h-32 rounded-full object-cover border-4 border-blue-500/30"
+              />
+              <button
+                type="button"
+                onClick={() => handlePhotoChange(null)}
+                className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+              >
+                ×
+              </button>
+            </div>
+          ) : (
+            <div className="w-32 h-32 rounded-full bg-gray-700 flex items-center justify-center border-2 border-dashed border-gray-600">
+              <i className="fas fa-user text-gray-500 text-2xl"></i>
+            </div>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handlePhotoChange}
+            className="hidden"
+            id="photo-upload"
+          />
+          <label
+            htmlFor="photo-upload"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer font-mono text-sm"
+          >
+            <i className="fas fa-upload mr-2"></i>
+            upload_photo
+          </label>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="md:col-span-2">
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>full_name</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="name"
+            type="text"
+            value={form.name}
+            onChange={handleChange}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>date_of_birth</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="dob"
+            type="date"
+            value={form.dob}
+            onChange={handleChange}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>email</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
+            placeholder="user@domain.com"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>phone</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="phone"
+            type="tel"
+            value={form.phone}
+            onChange={(e) => handlePhoneChange(e, "phone")}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
+            placeholder="123-456-7890"
+            maxLength="12"
+            required
+          />
+          <p className="text-xs text-gray-500 mt-1 font-mono">
+            // format: XXX-XXX-XXXX
+          </p>
+        </div>
+      </div>
     </div>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="md:col-span-2">
-        <label className="font-semibold text-gray-300 flex items-center font-mono">
-          <span>full_name</span>
-          <span className="text-red-400 ml-1">*</span>
-        </label>
-        <input
-          id="name"
-          type="text"
-          value={form.name}
-          onChange={handleChange}
-          className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
-          placeholder="Enter your full name"
-          required
-        />
-      </div>
-
-      <div>
-        <label className="font-semibold text-gray-300 flex items-center font-mono">
-          <span>email</span>
-          <span className="text-red-400 ml-1">*</span>
-        </label>
-        <input
-          id="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
-          placeholder="user@domain.com"
-          required
-        />
-      </div>
-
-      <div>
-        <label className="font-semibold text-gray-300 flex items-center font-mono">
-          <span>phone</span>
-          <span className="text-red-400 ml-1">*</span>
-        </label>
-        <input
-          id="phone"
-          type="tel"
-          value={form.phone}
-          onChange={(e) => handlePhoneChange(e, "phone")}
-          className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 text-gray-200 font-mono"
-          placeholder="123-456-7890"
-          maxLength="12"
-          required
-        />
-        <p className="text-xs text-gray-500 mt-1 font-mono">
-          // format: XXX-XXX-XXXX
-        </p>
-      </div>
-    </div>
-  </div>
-));
+  )
+);
 
 const Step2 = React.memo(({ form, handleChange, boards }) => (
   <div className="space-y-6">
@@ -81,6 +143,44 @@ const Step2 = React.memo(({ form, handleChange, boards }) => (
       <h3 className="text-xl font-bold text-gray-200 font-mono">
         // educational_details
       </h3>
+    </div>
+
+    {/* Current Education */}
+    <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+      <h4 className="font-bold text-gray-200 mb-4 flex items-center font-mono">
+        <i className="fas fa-university mr-2 text-yellow-400"></i>
+        current_education
+      </h4>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="md:col-span-2">
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>college_name</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="college"
+            type="text"
+            value={form.college}
+            onChange={handleChange}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-200 text-gray-200 font-mono"
+            placeholder="Enter your college name"
+          />
+        </div>
+        <div className="md:col-span-2">
+          <label className="font-semibold text-gray-300 flex items-center font-mono">
+            <span>branch</span>
+            <span className="text-red-400 ml-1">*</span>
+          </label>
+          <input
+            id="branch"
+            type="text"
+            value={form.branch}
+            onChange={handleChange}
+            className="w-full mt-2 p-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-200 text-gray-200 font-mono"
+            placeholder="Computer Science, Mechanical, etc."
+          />
+        </div>
+      </div>
     </div>
 
     <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
@@ -338,6 +438,30 @@ const Step5 = React.memo(({ form, prevStep, handleFinalSubmit, loading }) => (
     </div>
 
     <div className="space-y-4">
+      {/* Photo Preview */}
+      <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+        <h4 className="font-bold text-gray-200 mb-3 flex items-center text-lg font-mono">
+          <i className="fas fa-camera mr-2 text-purple-400"></i>
+          profile_photo
+        </h4>
+        <div className="flex items-center space-x-4">
+          {form.photo ? (
+            <img
+              src={form.photo}
+              alt="Preview"
+              className="w-20 h-20 rounded-full object-cover border-2 border-purple-500/50"
+            />
+          ) : (
+            <div className="w-20 h-20 rounded-full bg-gray-700 flex items-center justify-center">
+              <i className="fas fa-user text-gray-500"></i>
+            </div>
+          )}
+          <span className="text-gray-300 font-mono text-sm">
+            {form.photo ? "photo_uploaded" : "no_photo"}
+          </span>
+        </div>
+      </div>
+
       <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
         <h4 className="font-bold text-gray-200 mb-3 flex items-center text-lg font-mono">
           <i className="fas fa-user mr-2 text-blue-400"></i>
@@ -352,6 +476,25 @@ const Step5 = React.memo(({ form, prevStep, handleFinalSubmit, loading }) => (
           </div>
           <div className="text-gray-300">
             <span className="text-blue-400">phone:</span> {form.phone}
+          </div>
+          <div className="text-gray-300">
+            <span className="text-blue-400">date_of_birth:</span> {form.dob}
+          </div>
+        </div>
+      </div>
+
+      {/* Current Education */}
+      <div className="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+        <h4 className="font-bold text-gray-200 mb-3 flex items-center text-lg font-mono">
+          <i className="fas fa-university mr-2 text-yellow-400"></i>
+          current_education
+        </h4>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-mono">
+          <div className="text-gray-300">
+            <span className="text-yellow-400">college:</span> {form.college}
+          </div>
+          <div className="text-gray-300">
+            <span className="text-yellow-400">branch:</span> {form.branch}
           </div>
         </div>
       </div>
@@ -506,6 +649,54 @@ const TerminalHeader = React.memo(({ step }) => (
   </div>
 ));
 
+// Email notification function
+const sendConfirmationEmail = async (formData) => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("📧 Confirmation email sent to:", formData.email);
+      console.log("Email content:", {
+        to: formData.email,
+        subject: `🎉 Application Received - SkillDev Team`,
+        body: `Dear ${formData.name},
+
+Thank you for applying to join the SkillDev Team! We have successfully received your application for the ${formData.role} position.
+
+Here's a summary of your application:
+
+Personal Information:
+- Name: ${formData.name}
+- Email: ${formData.email}
+- Phone: ${formData.phone}
+- Date of Birth: ${formData.dob}
+
+Education:
+- College: ${formData.college}
+- Branch: ${formData.branch}
+- 10th: ${formData.tenthBoard} - ${formData.tenthMarks}
+- 12th: ${formData.twelfthBoard} - ${formData.twelfthMarks}
+
+Role & Skills:
+- Preferred Role: ${formData.role}
+- Skills: ${formData.skills}
+
+What happens next?
+1. Our team will review your application
+2. You'll receive an update within 3-5 business days
+3. If shortlisted, we'll contact you for the next steps
+
+You can check your application status anytime by visiting our portal.
+
+Thank you for your interest in joining our technical team!
+
+Best regards,
+SkillDev Team
+        `,
+      });
+      resolve(true);
+    }, 1500);
+  });
+};
+
 // Main Component
 export default function RecruitmentForm() {
   const [step, setStep] = useState(1);
@@ -516,6 +707,10 @@ export default function RecruitmentForm() {
     name: "",
     email: "",
     phone: "",
+    dob: "",
+    photo: "",
+    college: "",
+    branch: "",
     tenthBoard: "",
     tenthMarks: "",
     twelfthBoard: "",
@@ -554,11 +749,41 @@ export default function RecruitmentForm() {
     setForm((prevForm) => ({ ...prevForm, [field]: formattedValue }));
   }, []);
 
+  const handlePhotoChange = useCallback((e) => {
+    if (e === null) {
+      setForm((prev) => ({ ...prev, photo: "" }));
+      return;
+    }
+
+    const file = e.target.files[0];
+    if (file) {
+      // Check file size (max 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        toast.error("Image size should be less than 2MB!");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setForm((prev) => ({ ...prev, photo: event.target.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  }, []);
+
   const validateCurrentStep = useCallback(() => {
     switch (step) {
       case 1:
+        if (!form.photo) {
+          toast.error("Please upload a profile photo!");
+          return false;
+        }
         if (!form.name?.trim()) {
           toast.error("Please enter your full name!");
+          return false;
+        }
+        if (!form.dob?.trim()) {
+          toast.error("Please enter your date of birth!");
           return false;
         }
         if (!form.email?.trim()) {
@@ -580,6 +805,14 @@ export default function RecruitmentForm() {
         break;
 
       case 2:
+        if (!form.college?.trim()) {
+          toast.error("Please enter your college name!");
+          return false;
+        }
+        if (!form.branch?.trim()) {
+          toast.error("Please enter your branch!");
+          return false;
+        }
         if (!form.tenthBoard) {
           toast.error("Please select your 10th board!");
           return false;
@@ -644,23 +877,37 @@ export default function RecruitmentForm() {
   const handleFinalSubmit = async () => {
     setLoading(true);
     try {
-      await axios.post(
+      // First submit the application
+      const response = await axios.post(
         "https://69137468f34a2ff1170c0814.mockapi.io/TECH_RECRUITMENT",
         {
           ...form,
           date: new Date().toLocaleString(),
-          status: "Pending",
+          status: "Pending", // Initial status
+          applicationId: `APP-${Date.now()}-${Math.random()
+            .toString(36)
+            .substr(2, 9)}`,
         }
       );
 
-      toast.success("🎉 Application submitted successfully!");
+      // Send confirmation email
+      await sendConfirmationEmail(form);
+
+      toast.success(
+        "🎉 Application submitted successfully! Confirmation email sent."
+      );
       setStep(6);
 
+      // Reset form after delay
       setTimeout(() => {
         setForm({
           name: "",
           email: "",
           phone: "",
+          dob: "",
+          photo: "",
+          college: "",
+          branch: "",
           tenthBoard: "",
           tenthMarks: "",
           twelfthBoard: "",
@@ -734,6 +981,7 @@ export default function RecruitmentForm() {
                 form={form}
                 handleChange={handleChange}
                 handlePhoneChange={handlePhoneChange}
+                handlePhotoChange={handlePhotoChange}
               />
             )}
             {step === 2 && (

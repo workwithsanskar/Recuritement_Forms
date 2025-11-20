@@ -58,6 +58,24 @@ export default function ApplicantsList() {
     toast.success("Refreshing applicants list...");
   };
 
+  const getStatusColor = (status) => {
+    const colors = {
+      Verified: "bg-green-500/20 text-green-400 border-green-500/30",
+      Rejected: "bg-red-500/20 text-red-400 border-red-500/30",
+      Pending: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+    };
+    return colors[status] || colors.Pending;
+  };
+
+  const getStatusIcon = (status) => {
+    const icons = {
+      Verified: "fas fa-check-circle",
+      Rejected: "fas fa-times-circle",
+      Pending: "fas fa-clock",
+    };
+    return icons[status] || "fas fa-clock";
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 py-8 px-4">
       <div className="max-w-7xl mx-auto">
@@ -100,6 +118,9 @@ export default function ApplicantsList() {
                   <thead>
                     <tr className="bg-gray-700">
                       <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
+                        photo
+                      </th>
+                      <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
                         name
                       </th>
                       <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
@@ -109,16 +130,13 @@ export default function ApplicantsList() {
                         phone
                       </th>
                       <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
+                        college
+                      </th>
+                      <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
                         role
                       </th>
                       <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
-                        10th_marks
-                      </th>
-                      <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
-                        12th_marks
-                      </th>
-                      <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
-                        github
+                        status
                       </th>
                       <th className="p-4 text-left font-semibold text-gray-300 border-b border-gray-600 font-mono">
                         date
@@ -131,6 +149,21 @@ export default function ApplicantsList() {
                         key={app.id}
                         className="border-b border-gray-700 hover:bg-gray-700/50 transition-colors duration-150"
                       >
+                        <td className="p-4">
+                          <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-600">
+                            {app.photo ? (
+                              <img
+                                src={app.photo}
+                                alt={app.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center">
+                                <i className="fas fa-user text-gray-400"></i>
+                              </div>
+                            )}
+                          </div>
+                        </td>
                         <td className="p-4">
                           <div className="font-medium text-gray-200 font-mono">
                             {app.name}
@@ -153,30 +186,28 @@ export default function ApplicantsList() {
                           </a>
                         </td>
                         <td className="p-4">
+                          <span className="text-gray-300 font-mono text-sm">
+                            {app.college}
+                          </span>
+                        </td>
+                        <td className="p-4">
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/20 text-blue-400 font-mono">
                             {app.role}
                           </span>
                         </td>
-                        <td className="p-4 text-gray-300 font-mono">
-                          {app.tenthMarks}
-                        </td>
-                        <td className="p-4 text-gray-300 font-mono">
-                          {app.twelfthMarks}
-                        </td>
                         <td className="p-4">
-                          {app.github ? (
-                            <a
-                              href={app.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center text-blue-400 hover:underline font-medium font-mono text-sm"
-                            >
-                              <i className="fab fa-github mr-1"></i>
-                              view
-                            </a>
-                          ) : (
-                            <span className="text-gray-500 font-mono">n/a</span>
-                          )}
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium font-mono ${getStatusColor(
+                              app.status || "Pending"
+                            )}`}
+                          >
+                            <i
+                              className={`mr-1 ${getStatusIcon(
+                                app.status || "Pending"
+                              )}`}
+                            ></i>
+                            {app.status || "Pending"}
+                          </span>
                         </td>
                         <td className="p-4 text-sm text-gray-400 font-mono">
                           {app.date}
